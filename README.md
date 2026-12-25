@@ -98,7 +98,7 @@
 
 ```bash
 # 1. 저장소를 클론합니다.
-git clone https://github.com/parkyunhu/Medical-Content-Optimizer.git
+git clone https://github.com/YunhuPark/Medical-Content-Optimizer.git
 
 # 2. 프로젝트 폴더로 이동합니다.
 cd Medical-Content-Optimizer
