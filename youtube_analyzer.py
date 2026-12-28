@@ -102,7 +102,7 @@ def predict_score(new_title, model):
     total_score = 0
     matched_words = []
     
-    for word in words:
+    for word in dict.fromkeys(words):
         if word in model:
             # 빈도수에 따른 가중치 점수 (1회당 5점)
             score = model[word] * 5
@@ -110,7 +110,7 @@ def predict_score(new_title, model):
             matched_words.append(f"{word}(+{score})")
             
     # 숫자 포함 시 시선을 끄는 효과가 크므로 가산점 부여
-    if any(char.isdigit() for char in new_title):
+    if any(char.isdigit() for char in cleaned_title):
         total_score += 10
         matched_words.append("숫자포함(+10)")
     
@@ -122,11 +122,11 @@ def predict_score(new_title, model):
     print(f"🧹 정제 결과: [{cleaned_title}]") # 전처리된 결과 확인용
     
     if matched_words:
-        print(f"   👉 흥행 요인: {', '.join(matched_words)}")
+        print(f"   👉 일치 키워드: {', '.join(matched_words)}")
     else:
         print("   👉 분석 결과: 인기 키워드와 일치하는 단어가 없습니다.")
         
-    print(f"🏆 최종 흥행 지수: {final_score}점")
+    print(f"🏆 최종 키워드 일치 점수: {final_score}점")
     print("-"*30)
 
 # =========================================================
@@ -145,7 +145,7 @@ if __name__ == "__main__":
             print("💉 MEDICAL CONTENT OPTIMIZER (GAME MODE)")
             print("="*45)
             print("안내: 인기 당뇨 영상 제목을 학습했습니다.")
-            print("     당신의 제목은 얼마나 인기가 있을까요?")
+            print("     제목의 키워드 일치도를 확인합니다 (조회수 예측 아님).")
             
             # 3. 인터랙티브 게임 모드
             while True:
