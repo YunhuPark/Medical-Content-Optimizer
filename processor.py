@@ -9,13 +9,12 @@ def clean_text(text):
         return ""
     
     # 1. 대괄호, 소괄호 및 그 안의 내용 제거 (예: [ENG SUB], (feat) 등)
-    text = re.sub(r'\[.*?\]|\(.*?\)', '', text)
+    text = re.sub(r'\[.*?\]|\(.*?\)', ' ', text)
     
     # 2. 이모지 및 특수문자 제거 (한글, 영문, 숫자만 남김)
-    text = re.sub(r'[^가-힣a-zA-Z0-9\s]', '', text)
+    text = re.sub(r'#\w+', ' ', text)
+    text = re.sub(r'[^가-힣a-zA-Z0-9\s]', ' ', text)
     
-    # 3. 해시태그 제거
-    text = re.sub(r'#\w+', '', text)
     
     # 4. 불필요한 공백 제거 및 소문자화
     text = " ".join(text.split())
